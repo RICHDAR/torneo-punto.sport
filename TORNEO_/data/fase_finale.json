@@ -1,0 +1,79 @@
+{
+  "quarti": [
+    {
+      "id": 1,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    },
+    {
+      "id": 2,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    },
+    {
+      "id": 3,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    },
+    {
+      "id": 4,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    }
+  ],
+
+  "semifinali": [
+    {
+      "id": 1,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    },
+    {
+      "id": 2,
+      "s1": null,
+      "s2": null,
+      "g1": "",
+      "g2": "",
+      "marcatori1": [],
+      "marcatori2": []
+    }
+  ],
+
+  "terzo": {
+    "s1": null,
+    "s2": null,
+    "g1": "",
+    "g2": "",
+    "marcatori1": [],
+    "marcatori2": []
+  },
+
+  "finale": {
+    "s1": null,
+    "s2": null,
+    "g1": "",
+    "g2": "",
+    "marcatori1": [],
+    "marcatori2": []
+  }
+}

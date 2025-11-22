@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torneo Punto Sport - Home</title>
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+// SBLOCCO DAL 1 DICEMBRE
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+
+<style>
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 30px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 15px red;
+}
+
+.menu {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+a.btn {
+    display: block;
+    width: 250px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    transition: 0.2s;
+}
+
+a.btn:hover {
+    background: rgba(255,255,255,0.15);
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>TORNEO PUNTO SPORT</h1>
+
+<div class="menu">
+    <a class="btn" href="gironi.html">🏆 Gironi</a>
+    <a class="btn" href="classifica.html">📊 Classifica Generale</a>
+    <a class="btn" href="partite.html">📅 Partite</a>
+    <a class="btn" href="fase_finale.html">🏟️ Fase Finale</a>
+    <a class="btn" href="admin.html">🔐 Admin</a>
+</div>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+
+</body>
+</html>

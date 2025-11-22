@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gironi - Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<!-- SBLOCCO DAL 1 DICEMBRE -->
+<script>
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+
+<style>
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.8rem;
+    text-shadow: 0 0 15px red;
+}
+
+.girone-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 370px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #ff0000aa;
+}
+
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    font-size: 1.1rem;
+}
+
+td {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<h1>GIRONI</h1>
+
+<div id="gironi"></div>
+
+<script>
+// CARICA I GIRONI
+async function loadGironi() {
+    const res = await fetch("data/squadre.json");
+    const squadre = await res.json();
+
+    const gironi = {
+        A: [],
+        B: [],
+        C: []
+    };
+
+    squadre.forEach(s => gironi[s.girone].push(s));
+
+    let html = "";
+
+    for (let g in gironi) {
+        html += `
+        <div class="girone-card">
+            <h2>Girone ${g}</h2>
+            <table>
+                ${gironi[g].map(s => `
+                    <tr>
+                        <td>${s.nome}</td>
+                    </tr>
+                `).join("")}
+            </table>
+        </div>
+        `;
+    }
+
+    document.getElementById("gironi").innerHTML = html;
+}
+
+loadGironi();
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+<script src="js/gironi.js"></script>
+<script>
+loadGironi();
+</script>
+
+</body>
+</html>

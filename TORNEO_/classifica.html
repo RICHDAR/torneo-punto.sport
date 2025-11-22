@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classifica - Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<!-- SBLOCCO DAL 1 DICEMBRE -->
+<script>
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+
+<style>
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.8rem;
+    text-shadow: 0 0 15px red;
+}
+
+.table-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    font-size: 1.2rem;
+}
+
+th {
+    background: rgba(255,255,255,0.1);
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+td {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.rank {
+    font-weight: bold;
+    color: #ff4040;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CLASSIFICA GENERALE</h1>
+
+<div class="table-container">
+    <table id="classifica">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Squadra</th>
+                <th>Punti</th>
+                <th>GF</th>
+                <th>GS</th>
+                <th>DR</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+// CARICAMENTO CLASSIFICA
+async function loadClassifica() {
+    const squadre_res = await fetch("data/squadre.json");
+    const partite_res = await fetch("data/partite.json");
+    
+    let squadre = await squadre_res.json();
+    let partite = await partite_res.json();
+
+    // reset statistiche
+    squadre.forEach(s => {
+        s.punti = 0;
+        s.gf = 0;
+        s.gs = 0;
+        s.dr = 0;
+    });
+
+    // calcolo statistiche
+    partite.forEach(p => {
+        if (p.gol1 === "" || p.gol2 === "") return;
+
+        let s1 = squadre.find(x => x.id == p.squadra1);
+        let s2 = squadre.find(x => x.id == p.squadra2);
+
+        let g1 = parseInt(p.gol1);
+        let g2 = parseInt(p.gol2);
+
+        s1.gf += g1;
+        s1.gs += g2;
+        s2.gf += g2;
+        s2.gs += g1;
+
+        if (g1 > g2) s1.punti += 3;
+        else if (g2 > g1) s2.punti += 3;
+        else {
+            s1.punti += 1;
+            s2.punti += 1;
+        }
+    });
+
+    // differenza reti
+    squadre.forEach(s => s.dr = s.gf - s.gs);
+
+    // ordinamento
+    squadre.sort((a,b) =>
+        b.punti - a.punti ||
+        b.dr - a.dr ||
+        b.gf - a.gf
+    );
+
+    // render
+    let html = "";
+    squadre.forEach((s,i) => {
+        html += `
+        <tr>
+            <td class="rank">${i+1}</td>
+            <td>${s.nome}</td>
+            <td>${s.punti}</td>
+            <td>${s.gf}</td>
+            <td>${s.gs}</td>
+            <td>${s.dr}</td>
+        </tr>
+        `;
+    });
+
+    document.querySelector("#classifica tbody").innerHTML = html;
+}
+
+loadClassifica();
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+<script src="js/classifica.js"></script>
+<script>
+loadClassifica();
+</script>
+</body>
+</html>

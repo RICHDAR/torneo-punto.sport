@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial';
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+}
+h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 15px red;
+}
+#countdown {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+.card {
+    padding: 40px 50px;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>TORNEO PUNTO SPORT</h1>
+    <div id="countdown">Caricamento...</div>
+</div>
+
+<script>
+// COUNTDOWN FINO AL 1 DICEMBRE 2025
+const target = new Date(2025, 11, 1, 0, 0, 0).getTime();
+setInterval(() => {
+    const now = Date.now();
+    const diff = target - now;
+
+    if (diff <= 0) {
+        window.location.href = "home.html";
+        return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const s = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = 
+        `${d}g ${h}h ${m}m ${s}s`;
+}, 1000);
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+
+</body>
+</html>

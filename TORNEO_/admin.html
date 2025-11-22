@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body {
+    background: #000;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+    text-align: center;
+}
+
+#login {
+    margin-top: 80px;
+}
+
+#adminPanel {
+    display: none;
+}
+
+input, select, button {
+    padding: 12px;
+    margin: 6px;
+    font-size: 1.1rem;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+}
+
+button {
+    background: red;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+}
+
+.match-card {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.team {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.score {
+    font-size: 1.9rem;
+    margin: 10px 0;
+}
+</style>
+
+<script>
+// SBLOCCO DAL 1 DICEMBRE
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+</head>
+
+<body>
+
+<h1>ADMIN</h1>
+
+<!-- LOGIN ADMIN -->
+<div id="login">
+    <input id="pass" type="password" placeholder="Password Admin">
+    <button onclick="checkPass()">Entra</button>
+</div>
+
+<!-- PANNELLO ADMIN -->
+<div id="adminPanel">
+    <h2>Gestione Partite</h2>
+    <div id="matchList"></div>
+</div>
+
+<script>
+// PASSWORD ADMIN
+function checkPass() {
+    const p = document.getElementById("pass").value;
+    if (p === "calcionatale25") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        loadAdminPartite();
+    } else {
+        alert("Password errata!");
+    }
+}
+
+// CARICA PARTITE PER ADMIN
+async function loadAdminPartite() {
+    const squadreRes = await fetch("data/squadre.json");
+    const partiteRes = await fetch("data/partite.json");
+
+    let squadre = await squadreRes.json();
+    let partite = await partiteRes.json();
+
+    let html = "";
+
+    partite.forEach(p => {
+        const s1 = squadre.find(s => s.id == p.squadra1);
+        const s2 = squadre.find(s => s.id == p.squadra2);
+
+        html += `
+        <div class="match-card" id="match-${p.id}">
+            <div class="team">${s1.nome}</div>
+            <div class="score" id="score-${p.id}">${p.gol1} - ${p.gol2}</div>
+            <div class="team">${s2.nome}</div>
+
+            <button onclick="changeGoal(${p.id}, 's1', +1)">+1 ${s1.nome}</button>
+            <button onclick="changeGoal(${p.id}, 's1', -1)">-1 ${s1.nome}</button>
+
+            <button onclick="changeGoal(${p.id}, 's2', +1)">+1 ${s2.nome}</button>
+            <button onclick="changeGoal(${p.id}, 's2', -1)">-1 ${s2.nome}</button>
+
+            <button onclick="addMarcatore(${p.id}, 1)">Aggiungi Marcatore ${s1.nome}</button>
+            <button onclick="addMarcatore(${p.id}, 2)">Aggiungi Marcatore ${s2.nome}</button>
+        </div>
+        `;
+    });
+
+    document.getElementById("matchList").innerHTML = html;
+}
+
+// CAMBIA GOL
+async function changeGoal(matchId, team, value) {
+    const res = await fetch("data/partite.json");
+    let partite = await res.json();
+
+    let match = partite.find(p => p.id == matchId);
+
+    if (team === "s1") match.gol1 = Math.max(0, parseInt(match.gol1) + value);
+    if (team === "s2") match.gol2 = Math.max(0, parseInt(match.gol2) + value);
+
+    localStorage.setItem("partite", JSON.stringify(partite));
+
+    document.getElementById(`score-${matchId}`).innerHTML = `${match.gol1} - ${match.gol2}`;
+}
+
+// MARCATORI
+async function addMarcatore(matchId, teamNum) {
+    const squadreRes = await fetch("data/squadre.json");
+    const partiteRes = await fetch("data/partite.json");
+
+    let squadre = await squadreRes.json();
+    let partite = await partiteRes.json();
+
+    let match = partite.find(p => p.id == matchId);
+
+    let squadra = squadre.find(s => s.id == (teamNum === 1 ? match.squadra1 : match.squadra2));
+
+    let nome = prompt("Chi ha segnato?\n" + squadra.giocatori.join("\n"));
+
+    if (!nome) return;
+
+    if (teamNum === 1) match.marcatori1.push(nome);
+    else match.marcatori2.push(nome);
+
+    localStorage.setItem("partite", JSON.stringify(partite));
+
+    alert("Marcatore aggiunto!");
+}
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+<script src="js/admin.js"></script>
+<script>
+checkPass(); // viene lanciato solo dopo password
+</script>
+
+</body>
+</html>

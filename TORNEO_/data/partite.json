@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "squadra1": 1,
+    "squadra2": 2,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+  {
+    "id": 2,
+    "squadra1": 1,
+    "squadra2": 3,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+  {
+    "id": 3,
+    "squadra1": 1,
+    "squadra2": 4,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+  {
+    "id": 4,
+    "squadra1": 2,
+    "squadra2": 3,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+  {
+    "id": 5,
+    "squadra1": 2,
+    "squadra2": 4,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+  {
+    "id": 6,
+    "squadra1": 3,
+    "squadra2": 4,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "A",
+    "fase": "gironi"
+  },
+
+  {
+    "id": 7,
+    "squadra1": 5,
+    "squadra2": 6,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+  {
+    "id": 8,
+    "squadra1": 5,
+    "squadra2": 7,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+  {
+    "id": 9,
+    "squadra1": 5,
+    "squadra2": 8,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+  {
+    "id": 10,
+    "squadra1": 6,
+    "squadra2": 7,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+  {
+    "id": 11,
+    "squadra1": 6,
+    "squadra2": 8,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+  {
+    "id": 12,
+    "squadra1": 7,
+    "squadra2": 8,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "B",
+    "fase": "gironi"
+  },
+
+  {
+    "id": 13,
+    "squadra1": 9,
+    "squadra2": 10,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  },
+  {
+    "id": 14,
+    "squadra1": 9,
+    "squadra2": 11,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  },
+  {
+    "id": 15,
+    "squadra1": 9,
+    "squadra2": 12,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  },
+  {
+    "id": 16,
+    "squadra1": 10,
+    "squadra2": 11,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  },
+  {
+    "id": 17,
+    "squadra1": 10,
+    "squadra2": 12,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  },
+  {
+    "id": 18,
+    "squadra1": 11,
+    "squadra2": 12,
+    "gol1": 0,
+    "gol2": 0,
+    "marcatori1": [],
+    "marcatori2": [],
+    "girone": "C",
+    "fase": "gironi"
+  }
+]

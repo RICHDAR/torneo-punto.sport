@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partite - Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<!-- SBLOCCO DAL 1 DICEMBRE -->
+<script>
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+
+<style>
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.8rem;
+    text-shadow: 0 0 15px red;
+}
+
+.match {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+}
+
+.team {
+    font-size: 1.3rem;
+    padding: 5px 0;
+}
+
+.score {
+    font-size: 1.9rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.phase-title {
+    font-size: 2rem;
+    margin-top: 40px;
+    text-shadow: 0 0 12px #ff0000aa;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PARTITE</h1>
+
+<h2 class="phase-title">Gironi</h2>
+<div id="match-container"></div>
+
+<script>
+// CARICA PARTITE DEI GIRONI
+async function loadMatches() {
+    const squadre_res = await fetch("data/squadre.json");
+    const partite_res = await fetch("data/partite.json");
+
+    let squadre = await squadre_res.json();
+    let partite = await partite_res.json();
+
+    let html = "";
+
+    partite
+        .filter(p => p.fase === "gironi")
+        .forEach(p => {
+            const s1 = squadre.find(s => s.id == p.squadra1).nome;
+            const s2 = squadre.find(s => s.id == p.squadra2).nome;
+
+            html += `
+            <div class="match">
+                <div class="team">${s1}</div>
+                <div class="score">${p.gol1} - ${p.gol2}</div>
+                <div class="team">${s2}</div>
+            </div>
+            `;
+        });
+
+    document.getElementById("match-container").innerHTML = html;
+}
+
+loadMatches();
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+<script src="js/partite.js"></script>
+<script>
+loadMatches();
+</script>
+
+</body>
+</html>

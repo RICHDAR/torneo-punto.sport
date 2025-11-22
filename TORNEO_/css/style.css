@@ -1,0 +1,128 @@
+/* --- GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- TITOLI --- */
+h1, h2 {
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 15px red;
+}
+
+/* --- BOTTONI --- */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    color: white;
+    font-size: 1.2rem;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    transition: 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+}
+
+/* --- CARD --- */
+.card, .match-card, .girone-card, .table-container {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+/* --- MATCH BOX --- */
+.match-card {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.team {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.score {
+    font-size: 1.9rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* --- INPUT --- */
+input, select {
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    width: 85%;
+    max-width: 340px;
+    font-size: 1.1rem;
+}
+
+button {
+    padding: 12px;
+    margin-top: 6px;
+    background: red;
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+}
+
+/* --- TABLE --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    font-size: 1.2rem;
+}
+
+td {
+    padding: 10px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.rank {
+    color: #ff4040;
+    font-weight: bold;
+}
+
+/* --- MENU HOME --- */
+.menu {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- NEVE (compatibilità globale) --- */
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}

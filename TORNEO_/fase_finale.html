@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase Finale - Torneo Punto Sport</title>
+<link rel="stylesheet" href="css/style.css">
+
+<!-- SBLOCCO DAL 1 DICEMBRE -->
+<script>
+const unlockDate = new Date(2025, 11, 1, 0, 0, 0).getTime();
+if (Date.now() < unlockDate) {
+    window.location.href = "index.html";
+}
+</script>
+
+<style>
+body {
+    background: linear-gradient(180deg, #000000, #151515);
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.6rem;
+    text-shadow: 0 0 15px red;
+}
+
+.phase {
+    margin-top: 30px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 0 0 12px #ff0000aa;
+}
+
+.match {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px auto;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+}
+
+.team {
+    font-size: 1.3rem;
+}
+
+.score {
+    font-size: 1.9rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>FASE FINALE</h1>
+
+<div id="quarti-section">
+    <div class="phase">Quarti di Finale</div>
+    <div id="quarti"></div>
+</div>
+
+<div id="semi-section">
+    <div class="phase">Semifinali</div>
+    <div id="semifinali"></div>
+</div>
+
+<div id="terzo-section">
+    <div class="phase">Finale 3º posto</div>
+    <div id="terzo"></div>
+</div>
+
+<div id="finale-section">
+    <div class="phase">Finale</div>
+    <div id="finale"></div>
+</div>
+
+<script>
+async function loadFaseFinale() {
+    const squadre_res = await fetch("data/squadre.json");
+    const finale_res = await fetch("data/fase_finale.json");
+
+    let squadre = await squadre_res.json();
+    let finale = await finale_res.json();
+
+    function getName(id) {
+        let s = squadre.find(x => x.id == id);
+        return s ? s.nome : "-";
+    }
+
+    // QUARTI
+    let qhtml = "";
+    finale.quarti.forEach(m => {
+        qhtml += `
+        <div class="match">
+            <div class="team">${getName(m.s1)}</div>
+            <div class="score">${m.g1} - ${m.g2}</div>
+            <div class="team">${getName(m.s2)}</div>
+        </div>
+        `;
+    });
+    document.getElementById("quarti").innerHTML = qhtml;
+
+    // SEMIFINALI
+    let shtml = "";
+    finale.semifinali.forEach(m => {
+        shtml += `
+        <div class="match">
+            <div class="team">${getName(m.s1)}</div>
+            <div class="score">${m.g1} - ${m.g2}</div>
+            <div class="team">${getName(m.s2)}</div>
+        </div>
+        `;
+    });
+    document.getElementById("semifinali").innerHTML = shtml;
+
+    // TERZO POSTO
+    let thtml = `
+    <div class="match">
+        <div class="team">${getName(finale.terzo.s1)}</div>
+        <div class="score">${finale.terzo.g1} - ${finale.terzo.g2}</div>
+        <div class="team">${getName(finale.terzo.s2)}</div>
+    </div>`;
+    document.getElementById("terzo").innerHTML = thtml;
+
+    // FINALE
+    let fhtml = `
+    <div class="match">
+        <div class="team">${getName(finale.finale.s1)}</div>
+        <div class="score">${finale.finale.g1} - ${finale.finale.g2}</div>
+        <div class="team">${getName(finale.finale.s2)}</div>
+    </div>`;
+    document.getElementById("finale").innerHTML = fhtml;
+}
+
+loadFaseFinale();
+</script>
+
+<script>
+// NEVE
+const snow = document.createElement("div");
+snow.style.position = "fixed";
+snow.style.top = 0;
+snow.style.left = 0;
+snow.style.width = "100%";
+snow.style.height = "100%";
+snow.style.pointerEvents = "none";
+document.body.appendChild(snow);
+
+function snowflake() {
+    const f = document.createElement("div");
+    f.innerHTML = "❄";
+    f.style.position = "absolute";
+    f.style.color = "white";
+    f.style.fontSize = (Math.random()*15+10)+"px";
+    f.style.left = Math.random()*window.innerWidth+"px";
+    f.style.top = "-20px";
+    const time = Math.random()*5+4;
+    f.style.transition = `top ${time}s linear, left ${time}s ease-in-out`;
+    snow.appendChild(f);
+
+    setTimeout(()=>{
+        f.style.top = window.innerHeight+"px";
+        f.style.left = (parseFloat(f.style.left)+(Math.random()*100-50))+"px";
+    },10);
+
+    setTimeout(()=>f.remove(), time*1000);
+}
+setInterval(snowflake,120);
+</script>
+<script src="js/finale.js"></script>
+<script>
+loadFaseFinale();
+</script>
+
+</body>
+</html>
